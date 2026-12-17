@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>算算看 SuanKit 居家工具站｜裝修搬家電費一次算清（免費線上試算）</title>
+  <meta name="description" content="使用免費居家工具估算裝修預算、電費、油漆用量、搬家紙箱、窗簾尺寸與坪數；結果僅供估算參考。">
+  <style>
+    :root{--ink:#172b2a;--muted:#526561;--line:#d9e3df;--bg:#f3f6f4;--primary:#145d50;--dark:#0d473d;--warn:#fff7e7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}.wrap{width:min(920px,calc(100% - 32px));margin:auto}nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0}nav a{color:var(--primary);text-decoration:none;font-size:.9rem;font-weight:600}nav .brand{font-weight:800;font-size:1.05rem;color:var(--dark)}nav .lang{margin-left:auto;display:flex;gap:10px}header{padding:28px 0 18px}h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.25}.notice{display:inline-block;padding:8px 12px;border:1px solid #ead8ad;border-radius:9px;background:var(--warn);font-size:.88rem}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.grid{display:grid;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}input,select{width:100%;padding:10px 12px;border:1px solid #aebfb8;border-radius:9px;font:inherit;background:#fff}.result{background:var(--dark);color:#fff;border-radius:16px;padding:20px;margin:16px 0}.result .big{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;display:block;margin:4px 0}.result table{width:100%;border-collapse:collapse;font-size:.92rem}.result td,.result th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left}.result td:last-child{text-align:right}details{border-top:1px solid var(--line)}summary{padding:14px 2px;font-weight:750;cursor:pointer}details p{color:var(--muted);margin:0 0 14px}footer{color:var(--muted);font-size:.82rem;padding:20px 0 36px}.btn{min-height:44px;padding:9px 16px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.hint{color:var(--muted);font-size:.85rem}
+    .intro{max-width:650px;color:var(--muted)}.tool-grid .card{margin:0;display:flex;flex-direction:column;align-items:flex-start}.tool-grid h3{margin:0 0 6px;font-size:1.15rem}.tool-grid p{margin:0 0 18px;color:var(--muted);flex:1}.tool-grid .btn{display:inline-flex;align-items:center;text-decoration:none}h2{margin:28px 0 14px;font-size:1.35rem}.faq{padding-top:4px;padding-bottom:4px}@media(min-width:900px){.tool-grid{grid-template-columns:repeat(3,1fr)}}
+  </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d473d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="算算看">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <nav aria-label="主要導覽">
+    <div class="wrap">
+      <a class="brand" href="index.html">算算看 SuanKit</a>
+      <a href="renovation.html">裝修預算</a>
+      <a href="electricity.html">家電電費</a>
+      <a href="paint.html">油漆用量</a>
+      <a href="moving-boxes.html">搬家紙箱</a>
+      <a href="curtain.html">窗簾尺寸</a>
+      <a href="ping.html">坪數換算</a>
+      <div class="lang" aria-label="語言">
+        <a href="index.html" lang="zh-Hant" aria-current="page">繁中</a>
+        <a href="en/index.html" lang="en">EN</a>
+        <a href="ja/index.html" lang="ja">日本語</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header>
+      <span class="notice">樣本未上線</span>
+      <h1>算算看 SuanKit<br>居家大小事，先算再決定</h1>
+      <p class="intro">從裝修、搬家到日常電費，用簡單的工具掌握初步數字。免費、純前端、免註冊，輸入資料不離開你的裝置。</p>
+    </header>
+
+    <section aria-labelledby="tools-title">
+      <h2 id="tools-title">選擇居家工具</h2>
+      <div class="grid tool-grid">
+        <article class="card">
+          <h3>裝修預算估算器</h3>
+          <p>不知道裝修要準備多少預算？先估算可能的費用。</p>
+          <a class="btn" href="renovation.html">開始試算</a>
+        </article>
+        <article class="card">
+          <h3>家電電費試算</h3>
+          <p>想知道家電使用多久會花多少電費？輸入用電資訊即可估算。</p>
+          <a class="btn" href="electricity.html">開始試算</a>
+        </article>
+        <article class="card">
+          <h3>油漆用量估算</h3>
+          <p>怕油漆買太多或不夠用？先依塗刷面積估算用量。</p>
+          <a class="btn" href="paint.html">開始試算</a>
+        </article>
+        <article class="card">
+          <h3>搬家紙箱數量估算</h3>
+          <p>搬家前不確定需要多少紙箱？先抓一個準備數量。</p>
+          <a class="btn" href="moving-boxes.html">開始試算</a>
+        </article>
+        <article class="card">
+          <h3>窗簾尺寸估算</h3>
+          <p>不知道窗簾該買多寬、多長？先依窗戶尺寸估算。</p>
+          <a class="btn" href="curtain.html">開始試算</a>
+        </article>
+        <article class="card">
+          <h3>坪數換算</h3>
+          <p>看不懂坪數和平方公尺的差別？快速換算面積。</p>
+          <a class="btn" href="ping.html">開始試算</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+      <div class="card faq">
+        <details>
+          <summary>使用這些工具需要付費或註冊嗎？</summary>
+          <p>不需要。工具免費使用，也不需要註冊帳號。</p>
+        </details>
+        <details>
+          <summary>輸入的資料會傳到伺服器嗎？</summary>
+          <p>不會。工具在你的裝置上以純前端方式運作，輸入資料不離開裝置。</p>
+        </details>
+        <details>
+          <summary>試算結果可以直接當作報價或採購數量嗎？</summary>
+          <p>結果適合用來初步規劃；實際價格、用量與需求仍須依現場條件及專業建議確認。</p>
+        </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="disclaimer-title">
+      <h2 id="disclaimer-title">免責聲明</h2>
+      <p class="hint">本網站提供的數字僅供初步估算與參考，實際結果可能因材料、施工方式、設備、使用習慣及現場條件而異。做出採購或施工決定前，請自行確認相關資訊，必要時諮詢專業人士。</p>
+    </section>
+  </main>
+  <footer class="wrap">算算看 SuanKit・樣本未上線</footer>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
