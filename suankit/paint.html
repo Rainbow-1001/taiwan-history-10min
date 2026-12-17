@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>油漆用量估算｜牆面要買幾公升幾桶（免費線上試算）</title>
+<meta name="description" content="免費估算牆面油漆用量、桶數與剩餘容量，可換算坪數並扣除門窗；結果僅供參考，請依產品標示及現場狀況調整。">
+<style>
+:root{--ink:#172b2a;--muted:#526561;--line:#d9e3df;--bg:#f3f6f4;--primary:#145d50;--dark:#0d473d;--warn:#fff7e7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}.wrap{width:min(920px,calc(100% - 32px));margin:auto}nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0}nav a{color:var(--primary);text-decoration:none;font-size:.9rem;font-weight:600}nav .brand{font-weight:800;font-size:1.05rem;color:var(--dark)}nav .lang{margin-left:auto;display:flex;gap:10px}header{padding:28px 0 18px}h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.25}.notice{display:inline-block;padding:8px 12px;border:1px solid #ead8ad;border-radius:9px;background:var(--warn);font-size:.88rem}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.grid{display:grid;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}input,select{width:100%;padding:10px 12px;border:1px solid #aebfb8;border-radius:9px;font:inherit;background:#fff}.result{background:var(--dark);color:#fff;border-radius:16px;padding:20px;margin:16px 0}.result .big{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;display:block;margin:4px 0}.result table{width:100%;border-collapse:collapse;font-size:.92rem}.result td,.result th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left}.result td:last-child{text-align:right}details{border-top:1px solid var(--line)}summary{padding:14px 2px;font-weight:750;cursor:pointer}details p{color:var(--muted);margin:0 0 14px}footer{color:var(--muted);font-size:.82rem;padding:20px 0 36px}.btn{min-height:44px;padding:9px 16px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.hint{color:var(--muted);font-size:.85rem}
+.result p{margin:8px 0}.result h2{margin-bottom:8px}
+</style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d473d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="算算看">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<nav aria-label="主要導覽"><div class="wrap">
+<a class="brand" href="index.html">算算看 SuanKit</a>
+<a href="renovation.html">裝修預算</a><a href="electricity.html">家電電費</a><a href="paint.html" aria-current="page">油漆用量</a><a href="moving-boxes.html">搬家紙箱</a><a href="curtain.html">窗簾尺寸</a><a href="ping.html">坪數換算</a>
+<div class="lang"><a href="index.html" lang="zh-Hant">繁中</a><a href="en/index.html" lang="en">EN</a><a href="ja/index.html" lang="ja">日本語</a></div>
+</div></nav>
+<main class="wrap">
+<header>
+<h1>油漆用量估算</h1>
+<p>依牆面面積、塗刷道數與產品塗佈率，估算需要購買的油漆。</p>
+<p class="notice">估算結果僅供參考；牆面吸收程度、施工方式及產品差異都會影響實際用量。</p>
+</header>
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title">輸入牆面與油漆資料</h2>
+<div class="grid">
+<div><label for="area">牆面面積（㎡）</label><input id="area" type="number" min="0" step="any" value="30" inputmode="decimal"></div>
+<div><label for="ping">坪數快速換算（坪）</label><input id="ping" type="number" min="0" step="any" inputmode="decimal"><span class="hint">輸入牆面面積的坪數，1 坪＝3.3058 ㎡；這不是地板坪數直接換算牆面。</span></div>
+<div><label for="deduction">門窗扣除（%）</label><input id="deduction" type="number" min="0" max="90" step="any" value="10" inputmode="decimal"></div>
+<div><label for="coats">塗刷道數</label><input id="coats" type="number" min="0" step="any" value="2" inputmode="decimal"></div>
+<div><label for="coverage">塗佈率（㎡／公升／道）</label><input id="coverage" type="number" min="0" step="any" value="10" inputmode="decimal"></div>
+<div><label for="waste">損耗（%）</label><input id="waste" type="number" min="0" step="any" value="10" inputmode="decimal"></div>
+<div><label for="capacity">桶容量</label><select id="capacity"><option value="1">1 公升</option><option value="3.785" selected>3.785 公升（1 加侖）</option><option value="18.9">18.9 公升（5 加侖）</option></select></div>
+</div>
+<p class="hint">塗佈率必須大於 0 才能計算所需用量。</p>
+</section>
+<section class="result" aria-labelledby="result-title" aria-live="polite">
+<h2 id="result-title">估算結果</h2>
+<p>實際塗刷面積：<strong id="paint-area">0 ㎡</strong></p>
+<p>所需油漆<span class="big" id="liters">0 公升</span></p>
+<p>建議購買：<strong id="cans">0 桶</strong></p>
+<p>購買總容量：<strong id="purchased">0 公升</strong></p>
+<p>預估剩餘：<strong id="remaining">0 公升</strong></p>
+<p id="result-note"></p>
+</section>
+<section class="card" aria-labelledby="faq-title">
+<h2 id="faq-title">常見問題</h2>
+<details><summary>塗佈率要去哪裡看？</summary><p>請查看油漆罐標籤或產品說明，確認數值是否為每公升、每道可塗刷的面積，再填入本工具。</p></details>
+<details><summary>牆面要刷幾道？</summary><p>常見做法是依產品建議塗刷數道，實際道數取決於底材、遮蓋效果與施工方式，請參考產品說明。</p></details>
+<details><summary>深色牆面改成淺色需要注意什麼？</summary><p>深色底可能需要適合的底漆或額外塗刷，才能達到預期遮蓋效果；可先小面積試刷並詢問油漆供應商。</p></details>
+</section>
+<section class="card"><h2>免責聲明</h2><p>本工具結果僅供估算，請以油漆罐標示的塗佈率與現場吸收狀況為準，並依實際施工條件調整購買量。</p></section>
+</main>
+<footer class="wrap">算算看 SuanKit・樣本未上線</footer>
+<script>
+(function(){
+"use strict";
+const area=document.getElementById("area"),ping=document.getElementById("ping"),deduction=document.getElementById("deduction"),coats=document.getElementById("coats"),coverage=document.getElementById("coverage"),waste=document.getElementById("waste"),capacity=document.getElementById("capacity");
+function read(el,max){
+  let n=Number(el.value);
+  if(!Number.isFinite(n)||n<0)n=0;
+  if(max!==undefined)n=Math.min(n,max);
+  if(el.value!==""&&Number(el.value)!==n)el.value=String(n);
+  return n;
+}
+function safe(n){return Number.isFinite(n)&&n>=0?n:0}
+function fmt(n){return safe(n).toLocaleString("zh-TW",{maximumFractionDigits:2})}
+function field(n){return String(Number(safe(n).toPrecision(12)))}
+function update(){
+  const a=read(area),deduct=read(deduction,90),c=read(coats),rate=read(coverage),loss=read(waste),size=read(capacity);
+  const painted=safe(a*(1-deduct/100));
+  const liters=rate>0?safe((painted/rate)*c*(1+loss/100)):0;
+  const cans=size>0?Math.ceil(liters/size):0;
+  const purchased=safe(cans*size),remaining=safe(Math.max(0,purchased-liters));
+  document.getElementById("paint-area").textContent=fmt(painted)+" ㎡";
+  document.getElementById("liters").textContent=rate>0?fmt(liters)+" 公升":"無法計算";
+  document.getElementById("cans").textContent=rate>0?fmt(cans)+" 桶":"無法計算";
+  document.getElementById("purchased").textContent=rate>0?fmt(purchased)+" 公升":"無法計算";
+  document.getElementById("remaining").textContent=rate>0?fmt(remaining)+" 公升":"無法計算";
+  document.getElementById("result-note").textContent=rate>0?"":"請輸入大於 0 的塗佈率。";
+}
+area.addEventListener("input",()=>{ping.value=field(read(area)/3.3058);update()});
+ping.addEventListener("input",()=>{area.value=field(safe(read(ping)*3.3058));update()});
+[deduction,coats,coverage,waste,capacity].forEach(el=>el.addEventListener("input",update));
+ping.value=field(read(area)/3.3058);
+update();
+})();
+</script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
