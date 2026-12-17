@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>窗簾尺寸估算｜布寬與長度要買多少（免費線上試算）</title>
+<meta name="description" content="免費估算窗簾布寬、每片尺寸、拼接幅數與布料長度；實際用量請依店家或裁縫的製作規格覆核。">
+<style>
+:root{--ink:#172b2a;--muted:#526561;--line:#d9e3df;--bg:#f3f6f4;--primary:#145d50;--dark:#0d473d;--warn:#fff7e7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}.wrap{width:min(920px,calc(100% - 32px));margin:auto}nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0}nav a{color:var(--primary);text-decoration:none;font-size:.9rem;font-weight:600}nav .brand{font-weight:800;font-size:1.05rem;color:var(--dark)}nav .lang{margin-left:auto;display:flex;gap:10px}header{padding:28px 0 18px}h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.25}.notice{display:inline-block;padding:8px 12px;border:1px solid #ead8ad;border-radius:9px;background:var(--warn);font-size:.88rem}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.grid{display:grid;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}input,select{width:100%;padding:10px 12px;border:1px solid #aebfb8;border-radius:9px;font:inherit;background:#fff}.result{background:var(--dark);color:#fff;border-radius:16px;padding:20px;margin:16px 0}.result .big{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;display:block;margin:4px 0}.result table{width:100%;border-collapse:collapse;font-size:.92rem}.result td,.result th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left}.result td:last-child{text-align:right}details{border-top:1px solid var(--line)}summary{padding:14px 2px;font-weight:750;cursor:pointer}details p{color:var(--muted);margin:0 0 14px}footer{color:var(--muted);font-size:.82rem;padding:20px 0 36px}.btn{min-height:44px;padding:9px 16px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.hint{color:var(--muted);font-size:.85rem}
+h2{margin-top:0}
+</style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d473d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="算算看">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<nav aria-label="主要導覽">
+  <div class="wrap">
+    <a class="brand" href="index.html">算算看 SuanKit</a>
+    <a href="renovation.html">裝修預算</a>
+    <a href="electricity.html">家電電費</a>
+    <a href="paint.html">油漆用量</a>
+    <a href="moving-boxes.html">搬家紙箱</a>
+    <a href="curtain.html" aria-current="page">窗簾尺寸</a>
+    <a href="ping.html">坪數換算</a>
+    <div class="lang"><a href="index.html">繁中</a><a href="en/index.html">EN</a><a href="ja/index.html">日本語</a></div>
+  </div>
+</nav>
+<main class="wrap">
+  <header>
+    <h1>窗簾尺寸估算</h1>
+    <p>依軌道、窗簾尺寸與布料門幅，估算所需布料。</p>
+    <p class="notice">請以店家或裁縫的規格覆核；蛇形簾、打褶簾與捲簾的算法可能不同。</p>
+  </header>
+
+  <section class="card" aria-labelledby="input-title">
+    <h2 id="input-title">輸入尺寸</h2>
+    <div class="grid">
+      <div>
+        <label for="window-width">窗寬（公分）</label>
+        <input id="window-width" type="number" min="0" step="any" inputmode="decimal" value="180">
+      </div>
+      <div>
+        <label for="track-width">軌道寬（公分）</label>
+        <input id="track-width" type="number" min="0" step="any" inputmode="decimal" value="200" data-manual="false">
+        <p class="hint">未手動修改時，自動以窗寬加 20 公分計算。</p>
+      </div>
+      <div>
+        <label for="length">窗簾長度（公分）</label>
+        <input id="length" type="number" min="0" step="any" inputmode="decimal" value="220">
+        <p class="hint">從軌道量到預定的下擺位置。</p>
+      </div>
+      <div>
+        <label for="fullness">皺褶倍率</label>
+        <select id="fullness">
+          <option value="1.5">1.5 倍</option>
+          <option value="2" selected>2 倍</option>
+          <option value="2.5">2.5 倍</option>
+        </select>
+      </div>
+      <div>
+        <label for="panels">片數</label>
+        <select id="panels">
+          <option value="1">1 片</option>
+          <option value="2" selected>2 片</option>
+        </select>
+      </div>
+      <div>
+        <label for="fabric-width">布料門幅（公分）</label>
+        <input id="fabric-width" type="number" min="0" step="any" inputmode="decimal" value="280">
+      </div>
+    </div>
+  </section>
+
+  <section class="result" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title">估算結果</h2>
+    <span>總布料長度估算</span>
+    <strong class="big" id="total-length">4.8 公尺</strong>
+    <table>
+      <thead><tr><th scope="col">項目</th><th scope="col">估算數量</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">布寬總量</th><td id="total-width">400 公分</td></tr>
+        <tr><th scope="row">每片布寬</th><td id="panel-width">200 公分</td></tr>
+        <tr><th scope="row">每片布長（含上下摺預留）</th><td id="panel-length">240 公分</td></tr>
+        <tr><th scope="row">每片需拼接幅數</th><td id="widths">1 幅</td></tr>
+        <tr><th scope="row">總布料長度</th><td id="length-detail">4.8 公尺</td></tr>
+      </tbody>
+    </table>
+    <p id="fabric-warning" hidden>請輸入大於 0 的布料門幅，才能估算拼接幅數與總布料長度。</p>
+    <p>每片布長已加 20 公分作為上下摺預留；此估算未計入接縫、花紋對位或特殊加工。</p>
+  </section>
+
+  <section class="card" aria-labelledby="faq-title">
+    <h2 id="faq-title">常見問題</h2>
+    <details><summary>皺褶倍率怎麼選？</summary><p>倍率越高，窗簾通常越豐滿，用布也越多。可依喜歡的外觀、布料厚度與店家建議選擇。</p></details>
+    <details><summary>軌道要比窗寬多多少？</summary><p>試算預設軌道總寬比窗寬多 20 公分；實際可依牆面空間、窗框與收簾需求調整。</p></details>
+    <details><summary>窗簾要落地還是及窗台？</summary><p>落地款視覺較完整；及窗台款較適合窗下有家具或空間受限的情況。請量到希望的下擺位置並考慮清潔需求。</p></details>
+    <p class="hint">免責聲明：本工具僅提供概略估算，實際用布量受布料、加工與安裝方式影響，購買前請向店家或裁縫確認。</p>
+  </section>
+</main>
+<footer class="wrap">算算看 SuanKit・樣本未上線</footer>
+<script>
+(function(){
+  const windowWidth=document.getElementById('window-width');
+  const trackWidth=document.getElementById('track-width');
+  const length=document.getElementById('length');
+  const fullness=document.getElementById('fullness');
+  const panels=document.getElementById('panels');
+  const fabricWidth=document.getElementById('fabric-width');
+  const formatter=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2});
+  function read(input){
+    const value=Number(input.value);
+    if(!Number.isFinite(value)||value<0){input.value='0';return 0}
+    return value;
+  }
+  function display(value,unit){
+    return formatter.format(Number.isFinite(value)?value:0)+' '+unit;
+  }
+  function update(){
+    read(windowWidth);
+    const track=read(trackWidth);
+    const drop=read(length);
+    const fabric=read(fabricWidth);
+    const factor=Number(fullness.value);
+    const count=Number(panels.value);
+    const totalWidth=track*factor;
+    const panelWidth=totalWidth/count;
+    const panelLength=drop+20;
+    const widths=fabric>0?Math.ceil(panelWidth/fabric):0;
+    const totalLength=widths*count*panelLength/100;
+    document.getElementById('total-width').textContent=display(totalWidth,'公分');
+    document.getElementById('panel-width').textContent=display(panelWidth,'公分');
+    document.getElementById('panel-length').textContent=display(panelLength,'公分');
+    document.getElementById('widths').textContent=display(widths,'幅');
+    document.getElementById('total-length').textContent=display(totalLength,'公尺');
+    document.getElementById('length-detail').textContent=display(totalLength,'公尺');
+    document.getElementById('fabric-warning').hidden=fabric>0;
+  }
+  windowWidth.addEventListener('input',function(){
+    const width=read(windowWidth);
+    if(trackWidth.dataset.manual!=='true'){
+      const suggested=width+20;
+      trackWidth.value=Number.isFinite(suggested)?suggested:0;
+    }
+    update();
+  });
+  trackWidth.addEventListener('input',function(){trackWidth.dataset.manual='true';update()});
+  [length,fullness,panels,fabricWidth].forEach(function(input){input.addEventListener('input',update)});
+  update();
+})();
+</script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
