@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免費廚房與浴室裝修預算估算器，依坪數、屋況、品質等級及施工項目，即時試算工程費用與預備金。">
+  <title>裝修預算估算器｜廚房浴室要準備多少錢（免費線上試算）</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b2a;--muted:#526561;--line:#d9e3df;--surface:#fff;--bg:#f3f6f4;--primary:#145d50;--primary-dark:#0d473d;--accent:#dff0e9;--warning:#fff7e7;--warning-ink:#694d17;--shadow:0 10px 30px rgba(25,54,45,.06)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db9b37;outline-offset:3px}
+    .wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+    .hero{padding:34px 0 26px;background:#e9f1ed;border-bottom:1px solid #d5e2da}
+    .eyebrow{margin:0 0 8px;color:var(--primary);font-weight:800;font-size:.8rem;letter-spacing:.1em}
+    h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2;letter-spacing:-.035em}
+    .intro{max-width:720px;margin:12px 0 16px;color:#405a53}
+    .notice{display:inline-block;margin:0;padding:9px 12px;border:1px solid #ead8ad;border-radius:9px;background:var(--warning);color:var(--warning-ink);font-size:.88rem}
+    main{padding:24px 0 48px}
+    .layout{display:grid;gap:20px}
+    .stack{display:grid;gap:20px;align-content:start}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+    .card-body{padding:20px}
+    .section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+    h2{margin:0;font-size:1.2rem;line-height:1.3}
+    h3{margin:0;font-size:1rem}
+    .subtle{color:var(--muted);font-size:.88rem}
+    .section-head p{margin:5px 0 0}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#e8efeb;border-radius:12px}
+    .tab{min-height:44px;border:0;border-radius:9px;background:transparent;color:#415950;font-weight:750}
+    .tab[aria-selected="true"]{background:#fff;color:var(--primary-dark);box-shadow:0 2px 8px rgba(20,60,45,.1)}
+    .settings{display:grid;gap:18px;margin-top:20px}
+    .field-label,fieldset legend{display:block;margin:0 0 7px;font-weight:750;font-size:.92rem}
+    .input-with-unit{display:flex;align-items:stretch;border:1px solid #aebfb8;border-radius:9px;overflow:hidden;background:#fff}
+    .input-with-unit:focus-within{outline:3px solid #db9b37;outline-offset:2px}
+    .input-with-unit input{width:100%;min-width:0;border:0;padding:10px 12px;background:transparent;color:var(--ink);outline:0}
+    .input-with-unit span{display:flex;align-items:center;padding:0 12px;background:#f2f6f3;color:#465c55;font-size:.9rem}
+    .hint{margin:6px 0 0;color:var(--muted);font-size:.82rem}
+    fieldset{min-width:0;margin:0;padding:0;border:0}
+    .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .choice{position:relative}
+    .choice input{position:absolute;opacity:0;width:1px;height:1px}
+    .choice label{display:flex;min-height:62px;align-items:center;justify-content:center;flex-direction:column;padding:8px 4px;border:1px solid #cbd9d2;border-radius:9px;text-align:center;cursor:pointer;font-size:.85rem;font-weight:700;line-height:1.35}
+    .choice label small{font-size:.76rem;font-weight:500;color:var(--muted)}
+    .choice input:checked+label{border-color:var(--primary);background:#e8f4ed;color:var(--primary-dark);box-shadow:inset 0 0 0 1px var(--primary)}
+    .choice input:focus-visible+label{outline:3px solid #db9b37;outline-offset:3px}
+    .range-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .range-top .field-label{margin:0}
+    .range-value{font-weight:800;color:var(--primary)}
+    input[type=range]{width:100%;margin:12px 0 0;accent-color:var(--primary)}
+    .range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+    .items-card{overflow:hidden}
+    .items-head{padding:20px 20px 0}
+    .item-list{padding:0 20px}
+    .item{padding:17px 0;border-top:1px solid #e6ece9}
+    .item:first-child{border-top:0}
+    .item-title{display:flex;align-items:flex-start;gap:10px}
+    .item-title input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--primary)}
+    .item-title label{font-weight:750;line-height:1.4;cursor:pointer}
+    .item-tag{display:inline-block;margin-left:5px;color:var(--muted);font-size:.73rem;font-weight:500}
+    .item-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0 29px}
+    .item-fields label{display:block;margin-bottom:4px;color:var(--muted);font-size:.77rem}
+    .item-fields input{width:100%;min-width:0;padding:8px 9px;border:1px solid #b9c9c1;border-radius:8px;background:#fff;color:var(--ink)}
+    .item-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 0 29px;font-size:.86rem}
+    .item-bottom strong{font-size:1rem;font-variant-numeric:tabular-nums}
+    .item.is-off .item-bottom strong{color:#71827c}
+    .result-card{overflow:hidden}
+    .result-hero{padding:22px 20px;background:var(--primary-dark);color:#fff}
+    .result-hero .subtle{color:#cce0d8}
+    .total{display:block;margin:5px 0;font-size:clamp(2rem,6vw,2.7rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .result-range{margin:8px 0 0;color:#dcece5;font-size:.88rem}
+    .metrics{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:4px 20px}
+    .metric{padding:15px 0;border-bottom:1px solid #e6ece9}
+    .metric:nth-child(odd){padding-right:10px}
+    .metric:nth-child(even){padding-left:10px}
+    .metric span{display:block;color:var(--muted);font-size:.8rem}
+    .metric strong{display:block;margin-top:3px;font-size:.98rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:18px 20px 20px}
+    .btn{min-height:44px;padding:9px 12px;border:1px solid #b9ccc2;border-radius:9px;background:#fff;color:var(--primary-dark);font-weight:750}
+    .btn:hover{background:#edf6f0}
+    .btn-primary{grid-column:1/-1;border-color:var(--primary);background:var(--primary);color:#fff}
+    .btn-primary:hover{background:var(--primary-dark)}
+    .feedback{min-height:1.3em;margin:-11px 20px 16px;color:var(--primary);font-size:.85rem;font-weight:700}
+    .bars{display:grid;gap:15px}
+    .bar-row-head{display:flex;justify-content:space-between;gap:10px;font-size:.84rem}
+    .bar-row-head span:first-child{font-weight:700}
+    .bar-row-head span:last-child{flex:none;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+    .bar-track{height:8px;margin-top:6px;overflow:hidden;border-radius:99px;background:#e7efea}
+    .bar-fill{height:100%;border-radius:99px;background:#45927a}
+    .empty{margin:0;color:var(--muted);font-size:.9rem}
+    .print-details{display:none}
+    .faq{margin-top:24px}
+    .faq h2{margin-bottom:12px}
+    details{border-top:1px solid var(--line)}
+    details:last-child{border-bottom:1px solid var(--line)}
+    summary{padding:15px 2px;font-weight:750;cursor:pointer}
+    details p{max-width:800px;margin:0 0 16px;color:var(--muted);font-size:.92rem}
+    footer{padding:0 0 30px;color:var(--muted);font-size:.8rem}
+    @media(min-width:850px){.layout{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);align-items:start}.result-stack{position:sticky;top:20px}.hero{padding:50px 0 36px}.settings{grid-template-columns:1fr 1fr}.settings .wide{grid-column:1/-1}.item-fields{grid-template-columns:1fr 1fr}.card-body{padding:24px}.items-head{padding:24px 24px 0}.item-list{padding:0 24px}}
+    @media print{
+      @page{margin:15mm}
+      body{background:#fff;color:#000;font-size:10pt}
+      .hero,.editor,.actions,.feedback,.faq,footer,.chart-card{display:none!important}
+      main{padding:0}
+      .wrap{width:100%}
+      .layout,.stack{display:block}
+      .result-stack{position:static}
+      .card{border:0;border-radius:0;box-shadow:none}
+      .result-hero{padding:0 0 12px;background:#fff;color:#000;border-bottom:2px solid #000}
+      .result-hero .subtle,.result-range{color:#333}
+      .total{font-size:24pt}
+      .metrics{padding:0;grid-template-columns:1fr 1fr}
+      .metric{padding:8px 0!important;border-bottom:1px solid #ccc}
+      .metric span{color:#333}
+      .print-details{display:block;margin-top:20px}
+      .print-details h2{margin-bottom:8px}
+      .print-meta{margin:0 0 12px;color:#333}
+      table{width:100%;border-collapse:collapse;font-size:9pt}
+      th,td{padding:6px 4px;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}
+      th:nth-child(n+2),td:nth-child(n+2){text-align:right}
+      tr{break-inside:avoid}
+    }
+  </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d473d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="算算看">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<nav aria-label="主要導覽" style="background:#fff;border-bottom:1px solid #d9e3df"><div style="width:min(1180px,calc(100% - 32px));margin:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0"><a href="index.html" style="font-weight:800;color:#0d473d;text-decoration:none">算算看 SuanKit</a><a href="renovation.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">裝修預算</a><a href="electricity.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">家電電費</a><a href="paint.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">油漆用量</a><a href="moving-boxes.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">搬家紙箱</a><a href="curtain.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">窗簾尺寸</a><a href="ping.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">坪數換算</a><span style="margin-left:auto;display:flex;gap:10px"><a href="index.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">繁中</a><a href="en/index.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">EN</a><a href="ja/index.html" style="color:#145d50;text-decoration:none;font-size:.9rem;font-weight:600">日本語</a></span></div></nav>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">算算看 SuanKit・居家裝修預算工具・樣本未上線</p>
+      <h1>廚房／浴室裝修預算估算器</h1>
+      <p class="intro">從空間大小、屋況到施工項目，快速建立一份適合自己需求的裝修預算。</p>
+      <p class="notice">本工具僅供粗略估算，非廠商報價；實際費用仍須依現場丈量與施工條件確認。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="layout">
+      <div class="stack editor">
+        <section class="card card-body" aria-labelledby="settings-title">
+          <div class="section-head">
+            <div><h2 id="settings-title">基本設定</h2><p class="subtle">選擇空間並調整估算條件</p></div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="選擇裝修空間">
+            <button type="button" class="tab" id="tab-kitchen" role="tab" aria-selected="true" aria-controls="settings-panel" tabindex="0" data-mode="kitchen">廚房</button>
+            <button type="button" class="tab" id="tab-bathroom" role="tab" aria-selected="false" aria-controls="settings-panel" tabindex="-1" data-mode="bathroom">浴室</button>
+          </div>
+          <div id="settings-panel" role="tabpanel" aria-labelledby="tab-kitchen">
+            <div class="settings">
+              <div>
+                <label class="field-label" for="area">空間面積</label>
+                <div class="input-with-unit"><input id="area" type="number" inputmode="decimal" min="0.01" step="0.1" value="3"><span>坪</span></div>
+                <p class="hint" id="area-conversion">約 9.92 平方公尺（㎡）</p>
+              </div>
+              <div>
+                <div class="range-top"><label class="field-label" for="contingency">預備金比例</label><output class="range-value" id="contingency-value" for="contingency">10%</output></div>
+                <input id="contingency" type="range" min="0" max="20" step="1" value="10">
+                <div class="range-ends"><span>0%</span><span>20%</span></div>
+              </div>
+              <fieldset class="wide">
+                <legend>品質等級</legend>
+                <div class="choices">
+                  <div class="choice"><input type="radio" name="quality" id="quality-economy" value="0.85"><label for="quality-economy">經濟型<small>× 0.85</small></label></div>
+                  <div class="choice"><input type="radio" name="quality" id="quality-standard" value="1" checked><label for="quality-standard">標準型<small>× 1.0</small></label></div>
+                  <div class="choice"><input type="radio" name="quality" id="quality-premium" value="1.35"><label for="quality-premium">高級型<small>× 1.35</small></label></div>
+                </div>
+                <p class="hint">品質係數只套用於標示「材料類」的項目單價；施工類不受影響。</p>
+              </fieldset>
+              <fieldset class="wide">
+                <legend>屋況</legend>
+                <div class="choices">
+                  <div class="choice"><input type="radio" name="condition" id="condition-new" value="0.3"><label for="condition-new">新成屋<small>拆除 × 0.3</small></label></div>
+                  <div class="choice"><input type="radio" name="condition" id="condition-partial" value="0.7"><label for="condition-partial">中古屋局部<small>拆除 × 0.7</small></label></div>
+                  <div class="choice"><input type="radio" name="condition" id="condition-old" value="1" checked><label for="condition-old">老屋全拆<small>拆除 × 1.0</small></label></div>
+                </div>
+                <p class="hint">屋況係數僅影響「拆除與清運」金額，其他項目不受影響。</p>
+              </fieldset>
+            </div>
+          </div>
+        </section>
+
+        <section class="card items-card" aria-labelledby="items-title">
+          <div class="items-head">
+            <div class="section-head">
+              <div><h2 id="items-title">裝修項目</h2><p class="subtle">勾選需要的項目，數量與標準單價皆可調整。自行修改的數量不會隨面積變更。</p></div>
+            </div>
+          </div>
+          <div class="item-list" id="item-list"></div>
+        </section>
+      </div>
+
+      <div class="stack result-stack">
+        <section class="card result-card" aria-labelledby="result-title">
+          <div class="result-hero">
+            <h2 id="result-title">預算估算結果</h2>
+            <div class="subtle">含預備金總預算</div>
+            <strong class="total" id="total">NT$ 0</strong>
+            <p class="result-range">預算區間 <strong id="range">NT$ 0 ～ NT$ 0</strong></p>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span>工程小計</span><strong id="subtotal">NT$ 0</strong></div>
+            <div class="metric"><span>預備金</span><strong id="reserve">NT$ 0</strong></div>
+            <div class="metric"><span>每坪造價</span><strong id="per-ping">NT$ 0</strong></div>
+            <div class="metric"><span>估算空間</span><strong id="result-space">廚房・3 坪</strong></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="copy">複製預算摘要</button>
+            <button type="button" class="btn" id="print">列印結果</button>
+            <button type="button" class="btn" id="reset">重設為預設值</button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card card-body chart-card" aria-labelledby="chart-title">
+          <div class="section-head">
+            <div><h2 id="chart-title">工程費用佔比</h2><p class="subtle">依工程小計計算，未包含預備金。</p></div>
+          </div>
+          <div class="bars" id="bars"></div>
+        </section>
+
+        <section class="print-details" aria-labelledby="print-title">
+          <h2 id="print-title">裝修預算明細</h2>
+          <p class="print-meta" id="print-meta"></p>
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">標準單價</th><th scope="col">小計</th></tr></thead>
+            <tbody id="print-rows"></tbody>
+          </table>
+          <p>金額僅供粗略估算，非廠商報價；實際費用依現場丈量與施工條件確認。</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+      <details><summary>廚房或浴室裝修預算怎麼抓？</summary><p>先確認空間坪數與需要更換的設備，再逐項調整數量及單價。試算結果可作為初步規劃，建議拿著需求清單比較多家廠商的現場丈量報價，並確認施工範圍與材料規格。</p></details>
+      <details><summary>為什麼需要編列預備金？</summary><p>拆除後可能發現漏水、管線老化或基底損壞等原先看不到的狀況。預留一筆預備金有助於因應變更與追加費用，比例可依屋齡、屋況及掌握程度調整。</p></details>
+      <details><summary>為什麼實際報價可能與估算不同？</summary><p>現場尺寸、材料品牌、施工工法、搬運條件、地區及是否需要額外修繕，都可能影響費用。比較報價時，請確認是否包含拆除清運、安裝、保護工程及稅金等內容。</p></details>
+    </section>
+  </main>
+  <footer class="wrap">算算看 SuanKit・樣本未上線｜裝修預算估算器 · 金額以新台幣計算 · 估算僅供參考，非廠商報價</footer>
+
+  <script>
+    "use strict";
+    const definitions = {
+      kitchen: [
+        {name:"拆除與清運",unit:"式",price:28000,qty:()=>1,material:false,isDemolition:true},
+        {name:"水電管線更新",unit:"式",price:35000,qty:()=>1,material:false},
+        {name:"壁磚鋪貼（含材料）",unit:"㎡",price:3800,qty:a=>a*3.3058*2.2,material:true},
+        {name:"地磚鋪貼（含材料）",unit:"㎡",price:3600,qty:a=>a*3.3058,material:true},
+        {name:"系統櫥櫃（下櫃+吊櫃）",unit:"公尺",price:32000,qty:()=>3.6,material:true},
+        {name:"人造石檯面",unit:"公尺",price:9500,qty:()=>3.6,material:true},
+        {name:"抽油煙機",unit:"台",price:18000,qty:()=>1,material:true},
+        {name:"瓦斯爐或IH爐",unit:"台",price:16000,qty:()=>1,material:true},
+        {name:"洗碗機（嵌入式）",unit:"台",price:32000,qty:()=>1,material:true,defaultOff:true},
+        {name:"天花板與照明",unit:"坪",price:6500,qty:a=>a,material:true},
+        {name:"油漆粉刷",unit:"坪",price:4500,qty:a=>a,material:false},
+        {name:"插座與開關面板",unit:"組",price:1200,qty:()=>8,material:true}
+      ],
+      bathroom: [
+        {name:"拆除與清運",unit:"式",price:22000,qty:()=>1,material:false,isDemolition:true},
+        {name:"防水工程",unit:"㎡",price:2800,qty:a=>a*3.3058*1.8,material:false},
+        {name:"水電管線更新",unit:"式",price:28000,qty:()=>1,material:false},
+        {name:"壁磚鋪貼（含材料）",unit:"㎡",price:3800,qty:a=>a*3.3058*3.2,material:true},
+        {name:"地磚鋪貼（含材料）",unit:"㎡",price:3600,qty:a=>a*3.3058,material:true},
+        {name:"馬桶（單體式）",unit:"座",price:14000,qty:()=>1,material:true},
+        {name:"浴櫃與面盆",unit:"組",price:18000,qty:()=>1,material:true},
+        {name:"乾濕分離玻璃隔間",unit:"式",price:24000,qty:()=>1,material:true},
+        {name:"淋浴龍頭組",unit:"組",price:9000,qty:()=>1,material:true},
+        {name:"暖風乾燥機",unit:"台",price:16000,qty:()=>1,material:true,defaultOff:true},
+        {name:"天花板（PVC）",unit:"坪",price:5500,qty:a=>a,material:true},
+        {name:"鏡櫃與配件",unit:"組",price:8000,qty:()=>1,material:true}
+      ]
+    };
+
+    function nonnegative(value) {
+      const number = Number(value);
+      return Number.isFinite(number) && number > 0 ? number : 0;
+    }
+    function factor(value) {
+      const number = Number(value);
+      return Number.isFinite(number) && number > 0 ? number : 1;
+    }
+    function lineAmount(item, options) {
+      if (item.checked !== true) return 0;
+      const quality = item.material === true ? factor(options.qualityFactor) : 1;
+      const demolition = item.isDemolition === true ? factor(options.demolitionFactor) : 1;
+      const amount = nonnegative(item.qty) * nonnegative(item.price) * quality * demolition;
+      return Number.isFinite(amount) ? amount : 0;
+    }
+    function computeBudget(items, options) {
+      const safeOptions = options || {};
+      const subtotal = (Array.isArray(items) ? items : []).reduce((sum, item) => {
+        const next = sum + lineAmount(item || {}, safeOptions);
+        return Number.isFinite(next) ? next : sum;
+      }, 0);
+      const rawContingency = subtotal * nonnegative(safeOptions.contingencyRate);
+      const contingency = Number.isFinite(rawContingency) ? rawContingency : 0;
+      const rawTotal = subtotal + contingency;
+      const total = Number.isFinite(rawTotal) ? rawTotal : subtotal;
+      const area = nonnegative(safeOptions.areaPing);
+      const roundThousand = value => Number.isFinite(value) ? Math.round(value / 1000) * 1000 : 0;
+      const perPing = area > 0 ? total / area : 0;
+      return {subtotal, contingency, total, low:roundThousand(total * 0.9), high:roundThousand(total * 1.15), perPing:Number.isFinite(perPing) ? perPing : 0};
+    }
+    window.__computeBudget = computeBudget;
+
+    const $ = id => document.getElementById(id);
+    const money = value => "NT$ " + Math.round(Number.isFinite(value) ? value : 0).toLocaleString("zh-TW");
+    const fmt = value => Number(value.toFixed(2)).toLocaleString("zh-TW", {maximumFractionDigits:2});
+    const quantity = value => String(Math.round(value * 100) / 100);
+    let mode = "kitchen";
+    let feedbackTimer;
+
+    function currentArea() {
+      const value = Number($("area").value);
+      return Number.isFinite(value) && value > 0 ? value : 0.01;
+    }
+    function options() {
+      return {
+        qualityFactor:Number(document.querySelector('input[name="quality"]:checked').value),
+        demolitionFactor:Number(document.querySelector('input[name="condition"]:checked').value),
+        contingencyRate:Number($("contingency").value) / 100,
+        areaPing:currentArea()
+      };
+    }
+    function renderItems() {
+      const list = $("item-list");
+      list.replaceChildren();
+      definitions[mode].forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "item";
+        row.dataset.index = index;
+        const checkId = "item-check-" + index;
+        const qtyId = "item-qty-" + index;
+        const priceId = "item-price-" + index;
+        row.innerHTML = '<div class="item-title"><input type="checkbox" id="' + checkId + '"' + (item.defaultOff ? "" : " checked") + '><label for="' + checkId + '">' + item.name + '<span class="item-tag">' + (item.material ? "材料類" : "施工類") + '</span></label></div>' +
+          '<div class="item-fields"><div><label for="' + qtyId + '">數量（' + item.unit + '）</label><input id="' + qtyId + '" class="qty" type="number" inputmode="decimal" min="0" step="any" data-manual="false" value="' + quantity(item.qty(currentArea())) + '"></div>' +
+          '<div><label for="' + priceId + '">標準單價（NT$／' + item.unit + '）</label><input id="' + priceId + '" class="price" type="number" inputmode="decimal" min="0" step="any" value="' + item.price + '"></div></div>' +
+          '<div class="item-bottom"><span class="subtle">項目小計</span><strong class="item-total">NT$ 0</strong></div>';
+        list.appendChild(row);
+      });
+    }
+    function readItems() {
+      return Array.from(document.querySelectorAll("#item-list .item")).map(row => {
+        const def = definitions[mode][Number(row.dataset.index)];
+        return {
+          name:def.name, unit:def.unit,
+          checked:row.querySelector('input[type="checkbox"]').checked,
+          qty:nonnegative(row.querySelector(".qty").value),
+          price:nonnegative(row.querySelector(".price").value),
+          material:def.material, isDemolition:!!def.isDemolition
+        };
+      });
+    }
+    function updateAutoQuantities() {
+      document.querySelectorAll("#item-list .item").forEach(row => {
+        const input = row.querySelector(".qty");
+        if (input.dataset.manual !== "true") input.value = quantity(definitions[mode][Number(row.dataset.index)].qty(currentArea()));
+      });
+    }
+    function update() {
+      const area = currentArea();
+      const opts = options();
+      const items = readItems();
+      const result = computeBudget(items, opts);
+      $("area-conversion").textContent = "約 " + fmt(area * 3.3058) + " 平方公尺（㎡）";
+      $("contingency-value").textContent = $("contingency").value + "%";
+      $("total").textContent = money(result.total);
+      $("subtotal").textContent = money(result.subtotal);
+      $("reserve").textContent = money(result.contingency);
+      $("range").textContent = money(result.low) + " ～ " + money(result.high);
+      $("per-ping").textContent = money(result.perPing) + "／坪";
+      $("result-space").textContent = (mode === "kitchen" ? "廚房" : "浴室") + "・" + fmt(area) + " 坪";
+      const ranked = [];
+      document.querySelectorAll("#item-list .item").forEach((row, index) => {
+        const item = items[index];
+        const amount = lineAmount(item, opts);
+        row.classList.toggle("is-off", !item.checked);
+        row.querySelector(".item-total").textContent = money(amount);
+        if (item.checked) ranked.push({...item, amount});
+      });
+      ranked.sort((a,b) => b.amount - a.amount);
+      const bars = $("bars");
+      bars.replaceChildren();
+      if (!ranked.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "尚未選擇任何項目。";
+        bars.appendChild(empty);
+      } else {
+        ranked.forEach(item => {
+          const percent = result.subtotal > 0 ? item.amount / result.subtotal * 100 : 0;
+          const row = document.createElement("div");
+          row.innerHTML = '<div class="bar-row-head"><span></span><span></span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill"></div></div>';
+          row.children[0].children[0].textContent = item.name;
+          row.children[0].children[1].textContent = money(item.amount) + "・" + percent.toFixed(1) + "%";
+          row.querySelector(".bar-fill").style.width = Math.min(100, Math.max(0, percent)) + "%";
+          bars.appendChild(row);
+        });
+      }
+      const quality = document.querySelector('input[name="quality"]:checked + label').textContent.trim();
+      const condition = document.querySelector('input[name="condition"]:checked + label').textContent.trim();
+      $("print-meta").textContent = (mode === "kitchen" ? "廚房" : "浴室") + "｜" + fmt(area) + " 坪｜" + quality + "｜" + condition + "｜預備金 " + $("contingency").value + "%";
+      const tbody = $("print-rows");
+      tbody.replaceChildren();
+      items.filter(item => item.checked).forEach(item => {
+        const tr = document.createElement("tr");
+        [item.name, fmt(item.qty) + " " + item.unit, money(item.price), money(lineAmount(item, opts))].forEach(text => {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      if (!tbody.children.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 4;
+        td.textContent = "尚未選擇任何項目。";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
+    }
+    function reset() {
+      $("area").value = mode === "kitchen" ? "3" : "1.5";
+      $("contingency").value = "10";
+      $("quality-standard").checked = true;
+      $("condition-old").checked = true;
+      renderItems();
+      update();
+      $("feedback").textContent = "";
+    }
+    function setMode(next) {
+      mode = next;
+      document.querySelectorAll(".tab").forEach(tab => {
+        const selected = tab.dataset.mode === mode;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      $("settings-panel").setAttribute("aria-labelledby", "tab-" + mode);
+      reset();
+    }
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => setMode(tab.dataset.mode));
+      tab.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          const next = mode === "kitchen" ? "bathroom" : "kitchen";
+          setMode(next);
+          $("tab-" + next).focus();
+        }
+      });
+    });
+    $("area").addEventListener("input", () => { updateAutoQuantities(); update(); });
+    $("area").addEventListener("change", () => {
+      const value = Number($("area").value);
+      if (!Number.isFinite(value) || value <= 0) $("area").value = "0.01";
+      updateAutoQuantities();
+      update();
+    });
+    $("item-list").addEventListener("input", event => {
+      if (event.target.classList.contains("qty")) event.target.dataset.manual = "true";
+      update();
+    });
+    $("item-list").addEventListener("change", event => {
+      if (event.target.classList.contains("qty") || event.target.classList.contains("price")) {
+        const value = Number(event.target.value);
+        if (event.target.value.trim() === "" || !Number.isFinite(value) || value < 0) event.target.value = "0";
+      }
+      update();
+    });
+    document.querySelectorAll('input[name="quality"], input[name="condition"], #contingency').forEach(input => input.addEventListener("input", update));
+    $("reset").addEventListener("click", reset);
+    $("print").addEventListener("click", () => window.print());
+
+    function summaryText() {
+      const opts = options();
+      const items = readItems().filter(item => item.checked);
+      const result = computeBudget(items, opts);
+      const quality = document.querySelector('input[name="quality"]:checked + label').textContent.trim();
+      const condition = document.querySelector('input[name="condition"]:checked + label').textContent.trim();
+      const lines = [
+        "廚房／浴室裝修預算估算",
+        "空間：" + (mode === "kitchen" ? "廚房" : "浴室") + "｜" + fmt(opts.areaPing) + " 坪",
+        "品質：" + quality + "｜屋況：" + condition,
+        "",
+        "工程明細："
+      ];
+      if (!items.length) lines.push("尚未選擇任何項目");
+      items.forEach(item => lines.push(item.name + "｜" + fmt(item.qty) + " " + item.unit + "｜標準單價 " + money(item.price) + "｜小計 " + money(lineAmount(item, opts))));
+      lines.push("", "工程小計：" + money(result.subtotal), "預備金（" + $("contingency").value + "%）：" + money(result.contingency), "總預算：" + money(result.total), "預算區間：" + money(result.low) + " ～ " + money(result.high), "每坪造價：" + money(result.perPing), "", "僅供粗略估算，非廠商報價；實際費用依現場丈量與施工條件確認。");
+      return lines.join("\n");
+    }
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let success = false;
+      try { success = document.execCommand("copy"); } catch (error) { success = false; }
+      textarea.remove();
+      return success;
+    }
+    $("copy").addEventListener("click", async () => {
+      const text = summaryText();
+      let success = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          success = true;
+        }
+      } catch (error) {}
+      if (!success) success = fallbackCopy(text);
+      $("feedback").textContent = success ? "已複製" : "複製失敗，請檢查瀏覽器權限。";
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => { $("feedback").textContent = ""; }, 3500);
+    });
+    reset();
+  </script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
