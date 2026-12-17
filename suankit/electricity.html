@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家電電費試算｜這台家電一個月電費多少（免費線上試算）</title>
+<meta name="description" content="免費試算家電用電度數與電費，依使用時間及簡化住宅級距估算；結果僅供參考，請核對最新電價與實際帳單。">
+<style>
+:root{--ink:#172b2a;--muted:#526561;--line:#d9e3df;--bg:#f3f6f4;--primary:#145d50;--dark:#0d473d;--warn:#fff7e7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}.wrap{width:min(920px,calc(100% - 32px));margin:auto}nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0}nav a{color:var(--primary);text-decoration:none;font-size:.9rem;font-weight:600}nav .brand{font-weight:800;font-size:1.05rem;color:var(--dark)}nav .lang{margin-left:auto;display:flex;gap:10px}header{padding:28px 0 18px}h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.25}.notice{display:inline-block;padding:8px 12px;border:1px solid #ead8ad;border-radius:9px;background:var(--warn);font-size:.88rem}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.grid{display:grid;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}input,select{width:100%;padding:10px 12px;border:1px solid #aebfb8;border-radius:9px;font:inherit;background:#fff}.result{background:var(--dark);color:#fff;border-radius:16px;padding:20px;margin:16px 0}.result .big{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;display:block;margin:4px 0}.result table{width:100%;border-collapse:collapse;font-size:.92rem}.result td,.result th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left}.result td:last-child{text-align:right}details{border-top:1px solid var(--line)}summary{padding:14px 2px;font-weight:750;cursor:pointer}details p{color:var(--muted);margin:0 0 14px}footer{color:var(--muted);font-size:.82rem;padding:20px 0 36px}.btn{min-height:44px;padding:9px 16px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.hint{color:var(--muted);font-size:.85rem}
+.table-wrap{overflow-x:auto}.result table{min-width:480px}.result th:not(:first-child),.result td:not(:first-child){text-align:right}.result p{margin:8px 0}.result h2,.result h3{margin-bottom:8px}
+</style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d473d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="算算看">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<nav aria-label="主要導覽"><div class="wrap">
+<a class="brand" href="index.html">算算看 SuanKit</a>
+<a href="renovation.html">裝修預算</a><a href="electricity.html" aria-current="page">家電電費</a><a href="paint.html">油漆用量</a><a href="moving-boxes.html">搬家紙箱</a><a href="curtain.html">窗簾尺寸</a><a href="ping.html">坪數換算</a>
+<div class="lang"><a href="index.html" lang="zh-Hant">繁中</a><a href="en/index.html" lang="en">EN</a><a href="ja/index.html" lang="ja">日本語</a></div>
+</div></nav>
+<main class="wrap">
+<header>
+<h1>家電電費試算</h1>
+<p>輸入家電功率和使用時間，估算用電度數與電費。</p>
+<p class="notice"><strong>估算提醒：</strong>級距為簡化樣本值，需每年對照台電官方最新電價檢查。實際帳單可能含基本電費、公設分攤及時間電價差異。本試算僅供估算，非官方數據。</p>
+</header>
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title">輸入使用情況</h2>
+<div class="grid">
+<div><label for="watts">功率（W）</label><input id="watts" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+<div><label for="hours">每日使用時數（小時）</label><input id="hours" type="number" min="0" max="24" step="any" value="8" inputmode="decimal"></div>
+<div><label for="days">計費天數</label><input id="days" type="number" min="0" step="any" value="60" inputmode="decimal"></div>
+<div><label for="season">計費季節</label><select id="season"><option value="summer">夏月</option><option value="other">非夏月</option></select></div>
+</div>
+<p class="hint">夏月在此簡化為第 3 級距起的單價乘以 1.05；級距門檻依計費天數比例縮放。此試算將這台家電的用電量單獨套入級距。</p>
+</section>
+<section class="result" aria-labelledby="result-title" aria-live="polite">
+<h2 id="result-title">估算結果</h2>
+<p>總用電度數：<strong id="total-kwh">0 度</strong></p>
+<p>估算電費<span class="big" id="total-cost">NT$0.00</span></p>
+<p>每日平均：<span id="daily">0 度／NT$0.00</span></p>
+<p>每月平均（30 天）：<span id="monthly">0 度／NT$0.00</span></p>
+<p>每月費用以 30 天用電量及 30 天縮放級距另行計算；每日費用為本次估算電費除以計費天數。</p>
+<h3>級距明細</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">級距範圍（度）</th><th scope="col">度數</th><th scope="col">單價（元／度）</th><th scope="col">金額</th></tr></thead>
+<tbody id="tiers"></tbody>
+</table></div>
+</section>
+<section class="card" aria-labelledby="faq-title">
+<h2 id="faq-title">常見問題</h2>
+<details><summary>用電度數怎麼算？</summary><p>功率（瓦）除以 1,000，再乘每日使用小時數與使用天數，即為用電度數（千瓦時）。實際功率可能隨運轉狀態改變。</p></details>
+<details><summary>為什麼估算和帳單不同？</summary><p>帳單依全戶用電及適用電價計算，也可能包含基本電費、公設分攤或時間電價差異。家電實際功率與使用時間也可能變動。</p></details>
+<details><summary>夏月為何較貴？</summary><p>本工具以簡化方式將夏月第 3 級距起的單價乘以 1.05，呈現較高費率的情境；實際適用規則與價格請查閱台電最新公告。</p></details>
+</section>
+<section class="card"><h2>免責聲明</h2><p>本工具使用簡化樣本級距，結果僅供估算，不代表台電報價或實際帳單。請以台電最新公告及實際計費資料為準。</p></section>
+</main>
+<footer class="wrap">算算看 SuanKit・樣本未上線</footer>
+<script>
+(function(){
+"use strict";
+const watts=document.getElementById("watts"),hours=document.getElementById("hours"),days=document.getElementById("days"),season=document.getElementById("season");
+const baseLimits=[120,330,500,700,1000],baseRates=[1.68,2.45,3.70,5.04,6.24,8.46];
+function read(el,max){
+  let n=Number(el.value);
+  if(!Number.isFinite(n)||n<0)n=0;
+  if(max!==undefined)n=Math.min(n,max);
+  if(el.value!==""&&Number(el.value)!==n)el.value=String(n);
+  return n;
+}
+function safe(n){return Number.isFinite(n)&&n>=0?n:0}
+function fmt(n,d=2){return safe(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function bill(kwh,period,isSummer){
+  kwh=safe(kwh);period=safe(period);
+  const limits=baseLimits.map(x=>safe(x*(period/60)));
+  let previous=0,cost=0;
+  const rows=baseRates.map((base,i)=>{
+    const upper=i<limits.length?limits[i]:Infinity;
+    const amount=Math.max(0,Math.min(kwh,upper)-previous);
+    const rate=base*(isSummer&&i>=2?1.05:1);
+    const charge=safe(amount*rate);
+    const row={lower:previous,upper,amount,rate,charge};
+    cost=safe(cost+charge);
+    previous=upper;
+    return row;
+  });
+  return {cost,rows};
+}
+function update(){
+  const w=read(watts),h=read(hours,24),d=read(days),summer=season.value==="summer";
+  const perDay=safe((w/1000)*h),total=safe(perDay*d),month=safe(perDay*30);
+  const calculated=bill(total,d,summer),monthBill=bill(month,30,summer);
+  document.getElementById("total-kwh").textContent=fmt(total)+" 度";
+  document.getElementById("total-cost").textContent="NT$"+fmt(calculated.cost);
+  document.getElementById("daily").textContent=fmt(perDay)+" 度／NT$"+fmt(d>0?calculated.cost/d:0);
+  document.getElementById("monthly").textContent=fmt(month)+" 度／NT$"+fmt(monthBill.cost);
+  const tbody=document.getElementById("tiers");
+  tbody.replaceChildren();
+  calculated.rows.forEach(row=>{
+    const tr=document.createElement("tr");
+    const range=row.upper===Infinity?fmt(row.lower)+" 以上":fmt(row.lower)+"～"+fmt(row.upper);
+    [range,fmt(row.amount),fmt(row.rate,4),fmt(row.charge)].forEach(value=>{
+      const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+[watts,hours,days,season].forEach(el=>el.addEventListener("input",update));
+update();
+})();
+</script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
