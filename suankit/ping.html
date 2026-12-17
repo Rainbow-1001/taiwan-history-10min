@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坪數換算｜坪平方公尺才與實坪一次換清（免費線上試算）</title>
+  <meta name="description" content="免費換算坪、平方公尺與才，並依公設比估算實坪及所需權狀坪數；結果僅供估算，請以實際登記資料為準。">
+  <style>
+    :root{--ink:#172b2a;--muted:#526561;--line:#d9e3df;--bg:#f3f6f4;--primary:#145d50;--dark:#0d473d;--warn:#fff7e7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}.wrap{width:min(920px,calc(100% - 32px));margin:auto}nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0}nav a{color:var(--primary);text-decoration:none;font-size:.9rem;font-weight:600}nav .brand{font-weight:800;font-size:1.05rem;color:var(--dark)}nav .lang{margin-left:auto;display:flex;gap:10px}header{padding:28px 0 18px}h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.25}.notice{display:inline-block;padding:8px 12px;border:1px solid #ead8ad;border-radius:9px;background:var(--warn);font-size:.88rem}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.grid{display:grid;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}input,select{width:100%;padding:10px 12px;border:1px solid #aebfb8;border-radius:9px;font:inherit;background:#fff}.result{background:var(--dark);color:#fff;border-radius:16px;padding:20px;margin:16px 0}.result .big{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;display:block;margin:4px 0}.result table{width:100%;border-collapse:collapse;font-size:.92rem}.result td,.result th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left}.result td:last-child{text-align:right}details{border-top:1px solid var(--line)}summary{padding:14px 2px;font-weight:750;cursor:pointer}details p{color:var(--muted);margin:0 0 14px}footer{color:var(--muted);font-size:.82rem;padding:20px 0 36px}.btn{min-height:44px;padding:9px 16px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.hint{color:var(--muted);font-size:.85rem}
+    h2{margin:0 0 12px;font-size:1.25rem}
+    .card p{margin:8px 0}
+    .field-hint{margin:6px 0 0;color:var(--muted);font-size:.85rem}
+    .result p{margin:0}
+    .result .sub{margin:12px 0}
+    @media(min-width:700px){.units{grid-template-columns:repeat(3,1fr)}}
+  </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d473d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="算算看">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <nav aria-label="主要導覽">
+    <div class="wrap">
+      <a class="brand" href="index.html">算算看 SuanKit</a>
+      <a href="renovation.html">裝修預算</a>
+      <a href="electricity.html">家電電費</a>
+      <a href="paint.html">油漆用量</a>
+      <a href="moving-boxes.html">搬家紙箱</a>
+      <a href="curtain.html">窗簾尺寸</a>
+      <a href="ping.html" aria-current="page">坪數換算</a>
+      <div class="lang" aria-label="語言">
+        <a href="index.html" lang="zh-Hant">繁中</a>
+        <a href="en/index.html" lang="en">EN</a>
+        <a href="ja/index.html" lang="ja">日本語</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header>
+      <h1>坪數換算</h1>
+      <p>坪、平方公尺與才即時互換，也能用公設比估算實坪。</p>
+      <span class="notice">試算僅供參考，實際面積請以權狀與建物登記為準。</span>
+    </header>
+
+    <section class="card" aria-labelledby="conversion-title">
+      <h2 id="conversion-title">坪、平方公尺、才互換</h2>
+      <p class="hint">輸入任一欄位，其他欄位會即時更新。換算結果四捨五入至小數點後兩位。</p>
+      <div class="grid units">
+        <div>
+          <label for="ping">坪</label>
+          <input id="ping" type="number" inputmode="decimal" min="0" step="any" value="30">
+        </div>
+        <div>
+          <label for="square-meters">平方公尺（㎡）</label>
+          <input id="square-meters" type="number" inputmode="decimal" min="0" step="any">
+        </div>
+        <div>
+          <label for="cai">才</label>
+          <input id="cai" type="number" inputmode="decimal" min="0" step="any">
+        </div>
+      </div>
+      <p class="field-hint">換算基準：1 坪＝3.3058 ㎡＝36 才。</p>
+    </section>
+
+    <section class="card" aria-labelledby="usable-title">
+      <h2 id="usable-title">公設比與實坪估算</h2>
+      <div class="grid">
+        <div>
+          <label for="total-ping">權狀總坪數（坪）</label>
+          <input id="total-ping" type="number" inputmode="decimal" min="0" step="any" value="30">
+        </div>
+        <div>
+          <label for="common-ratio">公設比（%）</label>
+          <input id="common-ratio" type="number" inputmode="decimal" min="0" max="95" step="any" value="32" aria-describedby="ratio-hint">
+          <p id="ratio-hint" class="field-hint">試算範圍為 0%～95%。</p>
+        </div>
+        <div>
+          <label for="desired-ping">想要的實坪（坪）</label>
+          <input id="desired-ping" type="number" inputmode="decimal" min="0" step="any" value="20">
+        </div>
+      </div>
+    </section>
+
+    <section class="result" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+      <h2 id="result-title">估算結果</h2>
+      <p>實坪</p>
+      <span class="big" id="usable-result">20.40 坪</span>
+      <table>
+        <tbody>
+          <tr><th scope="row">公設坪數</th><td id="common-result">9.60 坪</td></tr>
+          <tr><th scope="row">達到目標實坪需看權狀坪數</th><td id="required-result">29.41 坪</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">實坪＝權狀總坪數 ×（1－公設比）；所需權狀坪數＝目標實坪 ÷（1－公設比）。</p>
+    </section>
+
+    <section class="card" aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+      <details>
+        <summary>「才」用在哪裡？</summary>
+        <p>才是面積單位，常見於磁磚、玻璃等材料的計價或規格。實際報價仍應確認商家使用的單位與計算方式。</p>
+      </details>
+      <details>
+        <summary>公設比是什麼？</summary>
+        <p>公設比是共同使用部分面積占權狀總面積的比例。此工具以總坪數乘以公設比估算公設坪數。</p>
+      </details>
+      <details>
+        <summary>實坪包含陽台嗎？</summary>
+        <p>「實坪」並非統一的登記用語，是否包含陽台會因使用情境而異。此工具以權狀總坪數扣除估算公設計算，可能包含登記為附屬建物的陽台；請逐項查閱登記資料確認。</p>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="disclaimer-title">
+      <h2 id="disclaimer-title">免責聲明</h2>
+      <p>本工具提供簡化估算，換算與四捨五入可能產生差異，不作為交易或法律依據。實際面積與建物項目以權狀與建物登記為準。</p>
+    </section>
+  </main>
+
+  <footer class="wrap">算算看 SuanKit・樣本未上線</footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const ping = document.getElementById("ping");
+      const squareMeters = document.getElementById("square-meters");
+      const cai = document.getElementById("cai");
+      const totalPing = document.getElementById("total-ping");
+      const commonRatio = document.getElementById("common-ratio");
+      const desiredPing = document.getElementById("desired-ping");
+      const usableResult = document.getElementById("usable-result");
+      const commonResult = document.getElementById("common-result");
+      const requiredResult = document.getElementById("required-result");
+
+      function readNonnegative(input, maximum = Number.MAX_VALUE) {
+        const value = input.valueAsNumber;
+        if (!Number.isFinite(value) || value < 0) return 0;
+        return Math.min(value, maximum);
+      }
+
+      function format(value) {
+        if (!Number.isFinite(value) || value < 0) return "0.00";
+        return value.toLocaleString("en-US", {
+          useGrouping: false,
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function updateUnits(source) {
+        const value = readNonnegative(source);
+        let basePing = value;
+        if (source === squareMeters) basePing = value / 3.3058;
+        if (source === cai) basePing = value / 36;
+
+        if (source !== ping) ping.value = format(basePing);
+        if (source !== squareMeters) squareMeters.value = format(basePing * 3.3058);
+        if (source !== cai) cai.value = format(basePing * 36);
+      }
+
+      function updateUsable() {
+        const total = readNonnegative(totalPing);
+        const ratio = readNonnegative(commonRatio, 95) / 100;
+        const desired = readNonnegative(desiredPing);
+        usableResult.textContent = format(total * (1 - ratio)) + " 坪";
+        commonResult.textContent = format(total * ratio) + " 坪";
+        requiredResult.textContent = format(desired / (1 - ratio)) + " 坪";
+      }
+
+      [ping, squareMeters, cai].forEach((input) => {
+        input.addEventListener("input", () => updateUnits(input));
+      });
+
+      [totalPing, commonRatio, desiredPing].forEach((input) => {
+        input.addEventListener("input", updateUsable);
+      });
+
+      updateUnits(ping);
+      updateUsable();
+    })();
+  </script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
