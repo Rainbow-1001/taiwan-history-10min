@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搬家紙箱數量估算｜要準備幾個箱子才夠（免費線上試算）</title>
+<meta name="description" content="依房型、居住人數與物品種類免費估算搬家紙箱數量及尺寸，實際用量仍需依物品體積和打包方式調整。">
+<style>
+:root{--ink:#172b2a;--muted:#526561;--line:#d9e3df;--bg:#f3f6f4;--primary:#145d50;--dark:#0d473d;--warn:#fff7e7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}.wrap{width:min(920px,calc(100% - 32px));margin:auto}nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0}nav a{color:var(--primary);text-decoration:none;font-size:.9rem;font-weight:600}nav .brand{font-weight:800;font-size:1.05rem;color:var(--dark)}nav .lang{margin-left:auto;display:flex;gap:10px}header{padding:28px 0 18px}h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.25}.notice{display:inline-block;padding:8px 12px;border:1px solid #ead8ad;border-radius:9px;background:var(--warn);font-size:.88rem}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.grid{display:grid;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}input,select{width:100%;padding:10px 12px;border:1px solid #aebfb8;border-radius:9px;font:inherit;background:#fff}.result{background:var(--dark);color:#fff;border-radius:16px;padding:20px;margin:16px 0}.result .big{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;display:block;margin:4px 0}.result table{width:100%;border-collapse:collapse;font-size:.92rem}.result td,.result th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left}.result td:last-child{text-align:right}details{border-top:1px solid var(--line)}summary{padding:14px 2px;font-weight:750;cursor:pointer}details p{color:var(--muted);margin:0 0 14px}footer{color:var(--muted);font-size:.82rem;padding:20px 0 36px}.btn{min-height:44px;padding:9px 16px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.hint{color:var(--muted);font-size:.85rem}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;accent-color:var(--primary)}
+.checks label{display:flex;align-items:flex-start;font-weight:500;margin:8px 0}
+.checks input{margin-top:.35em}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:700}
+h2{margin-top:0}
+.checklist h3{margin:16px 0 6px;font-size:1rem}
+.checklist .grid{gap:0 24px}
+@media print{
+ body{background:#fff;color:#000}
+ nav,header,.inputs,.faq,footer,.print-button{display:none!important}
+ .wrap{width:100%}
+ .result,.checklist{display:block;margin:0 0 12px;padding:12px;border:1px solid #888;border-radius:0;background:#fff;color:#000}
+ .result td,.result th{border-color:#aaa}
+ .checklist h3{margin:8px 0 2px}
+ .checks label{margin:3px 0}
+}
+</style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d473d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="算算看">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<nav aria-label="主要導覽">
+  <div class="wrap">
+    <a class="brand" href="index.html">算算看 SuanKit</a>
+    <a href="renovation.html">裝修預算</a>
+    <a href="electricity.html">家電電費</a>
+    <a href="paint.html">油漆用量</a>
+    <a href="moving-boxes.html" aria-current="page">搬家紙箱</a>
+    <a href="curtain.html">窗簾尺寸</a>
+    <a href="ping.html">坪數換算</a>
+    <div class="lang"><a href="index.html">繁中</a><a href="en/index.html">EN</a><a href="ja/index.html">日本語</a></div>
+  </div>
+</nav>
+<main class="wrap">
+  <header>
+    <h1>搬家紙箱數量估算</h1>
+    <p>依房型、人數與物品種類，估算需要準備的紙箱。</p>
+    <p class="notice">紙箱尺寸與物品體積會影響用量，建議打包時保留彈性。</p>
+  </header>
+
+  <section class="card inputs" aria-labelledby="input-title">
+    <h2 id="input-title">輸入搬家資訊</h2>
+    <div class="grid">
+      <div>
+        <label for="home">房型</label>
+        <select id="home">
+          <option value="10,15">套房（基礎 10～15 箱）</option>
+          <option value="15,22">一房（基礎 15～22 箱）</option>
+          <option value="25,35">兩房（基礎 25～35 箱）</option>
+          <option value="35,50">三房（基礎 35～50 箱）</option>
+          <option value="50,70">四房以上（基礎 50～70 箱）</option>
+        </select>
+      </div>
+      <div>
+        <label for="people">居住人數</label>
+        <input id="people" type="number" min="0" step="1" inputmode="numeric" value="2">
+        <p class="hint">以 1 人為基準，每多 1 人增加約 3～5 箱。</p>
+      </div>
+    </div>
+    <fieldset class="checks">
+      <legend>物品較多的類別</legend>
+      <label><input type="checkbox" class="extra" data-low="4" data-high="6">書籍多（增加 4～6 箱）</label>
+      <label><input type="checkbox" class="extra" data-low="3" data-high="5">衣物多（增加 3～5 箱）</label>
+      <label><input type="checkbox" class="extra" data-low="3" data-high="4">廚房用品多（增加 3～4 箱）</label>
+      <label><input type="checkbox" class="extra" data-low="2" data-high="3">易碎品多（增加 2～3 箱）</label>
+      <label><input type="checkbox" class="extra" data-low="3" data-high="5">有小孩用品（增加 3～5 箱）</label>
+    </fieldset>
+  </section>
+
+  <section class="result" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title">估算結果</h2>
+    <span>建議準備總箱數</span>
+    <strong class="big" id="total">13～20 箱</strong>
+    <table>
+      <thead><tr><th scope="col">尺寸與用途</th><th scope="col">數量區間</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">小箱：書籍、重物，約 35%</th><td id="small">5～7 箱</td></tr>
+        <tr><th scope="row">中箱：雜物，約 40%</th><td id="medium">5～8 箱</td></tr>
+        <tr><th scope="row">大箱：衣物、棉被，約 25%</th><td id="large">3～5 箱</td></tr>
+      </tbody>
+    </table>
+    <p>重物請用小箱裝，避免箱子過重而難以搬運或破損。各尺寸數量分別四捨五入，加總可能與總箱數略有差異。</p>
+  </section>
+
+  <section class="card checklist" aria-labelledby="checklist-title">
+    <h2 id="checklist-title">打包清單</h2>
+    <p class="hint">勾選已完成的項目，列印時可一併帶上。</p>
+    <div class="grid checks">
+      <div>
+        <h3>客廳</h3>
+        <label><input type="checkbox">書籍與雜誌</label>
+        <label><input type="checkbox">擺飾與相框</label>
+        <label><input type="checkbox">電子設備與線材</label>
+      </div>
+      <div>
+        <h3>臥室</h3>
+        <label><input type="checkbox">衣物與配件</label>
+        <label><input type="checkbox">棉被與寢具</label>
+        <label><input type="checkbox">鞋子與包包</label>
+      </div>
+      <div>
+        <h3>廚房</h3>
+        <label><input type="checkbox">餐具與杯盤</label>
+        <label><input type="checkbox">鍋具與器皿</label>
+        <label><input type="checkbox">小型家電</label>
+      </div>
+      <div>
+        <h3>浴室</h3>
+        <label><input type="checkbox">盥洗用品</label>
+        <label><input type="checkbox">毛巾</label>
+        <label><input type="checkbox">清潔用品</label>
+      </div>
+      <div>
+        <h3>重要文件隨身</h3>
+        <label><input type="checkbox">證件與印章</label>
+        <label><input type="checkbox">合約與財務文件</label>
+        <label><input type="checkbox">鑰匙與必要藥品</label>
+      </div>
+    </div>
+    <p class="print-button"><button class="btn" type="button" id="print">列印結果與清單</button></p>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">常見問題</h2>
+    <details><summary>紙箱尺寸怎麼選？</summary><p>書籍和其他重物適合小箱；一般雜物可用中箱；衣物與棉被等輕但蓬鬆的物品可用大箱。</p></details>
+    <details><summary>書怎麼裝比較好？</summary><p>使用堅固的小箱，避免裝得太重；填滿空隙並封好箱底，搬運前先試提確認重量。</p></details>
+    <details><summary>要多備幾箱？</summary><p>可以先以估算區間上限準備，物品數量不確定時再多留幾個備用箱，並依實際打包情況調整。</p></details>
+    <p class="hint">免責聲明：本工具僅提供概略估算，不保證實際紙箱用量；請依物品尺寸、重量及搬家公司建議調整。</p>
+  </section>
+</main>
+<footer class="wrap">算算看 SuanKit・樣本未上線</footer>
+<script>
+(function(){
+  const home=document.getElementById('home');
+  const people=document.getElementById('people');
+  const extras=document.querySelectorAll('.extra');
+  const formatter=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0});
+  function numberOf(input){
+    const value=Number(input.value);
+    if(!Number.isFinite(value)||value<0){input.value='0';return 0}
+    return Math.floor(value);
+  }
+  function range(low,high){return formatter.format(low)+'～'+formatter.format(high)+' 箱'}
+  function update(){
+    const base=home.value.split(',').map(Number);
+    const additional=Math.max(0,numberOf(people)-1);
+    let low=base[0]+additional*3;
+    let high=base[1]+additional*5;
+    extras.forEach(function(item){
+      if(item.checked){low+=Number(item.dataset.low);high+=Number(item.dataset.high)}
+    });
+    if(!Number.isFinite(low)||!Number.isFinite(high)){low=0;high=0}
+    document.getElementById('total').textContent=range(low,high);
+    [['small',.35],['medium',.40],['large',.25]].forEach(function(item){
+      document.getElementById(item[0]).textContent=range(Math.max(1,Math.round(low*item[1])),Math.max(1,Math.round(high*item[1])));
+    });
+  }
+  home.addEventListener('input',update);
+  people.addEventListener('input',update);
+  extras.forEach(function(item){item.addEventListener('input',update)});
+  document.getElementById('print').addEventListener('click',function(){window.print()});
+  update();
+})();
+</script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
